@@ -1,0 +1,22 @@
+# Core
+python-dotenv
+requests
+
+# Email Handling
+google-api-python-client
+google-auth-httplib2
+google-auth-oauthlib
+imaplib2
+
+# NLP
+langchain
+langchain_ollama
+transformers
+torch
+sentencepiece
+
+# Dashboard
+streamlit
+
+# Utilities
+pandas

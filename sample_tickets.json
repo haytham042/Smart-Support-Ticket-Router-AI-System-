@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "subject": "Can't log in to my account",
+    "description": "I tried resetting my password but it still doesn't work.",
+    "priority": "high"
+  },
+  {
+    "id": 2,
+    "subject": "Feature request: dark mode",
+    "description": "It would be nice to have a dark theme in the app.",
+    "priority": "low"
+  },
+  {
+    "id": 3,
+    "subject": "Payment not processing",
+    "description": "My payment failed multiple times despite having balance.",
+    "priority": "urgent"
+  }
+]
