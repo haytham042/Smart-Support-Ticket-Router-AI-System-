@@ -12,23 +12,19 @@
 # from google_auth_oauthlib.flow import InstalledAppFlow
 # from googleapiclient.discovery import build
 
-# # Scopes: قراءة الرسائل وتعديل تسميات الرسائل
 # SCOPES = ['https://www.googleapis.com/auth/gmail.modify']
 
-# CREDENTIALS_FILE = "credentials.json"   # ملف تضعه من Google Cloud Console
-# TOKEN_FILE = "token.json"               # يتولد تلقائياً بعد أول تشغيل
-
+# CREDENTIALS_FILE = "credentials.json"   
+# TOKEN_FILE = "token.json"               
 # def gmail_authenticate():
 #     creds = None
 #     if os.path.exists(TOKEN_FILE):
 #         creds = Credentials.from_authorized_user_file(TOKEN_FILE, SCOPES)
-#     # إذا الصلاحية منتهية نحاول نعيد تحديثها
 #     if creds and creds.expired and creds.refresh_token:
 #         creds.refresh(Request())
 #     if not creds or not creds.valid:
 #         flow = InstalledAppFlow.from_client_secrets_file(CREDENTIALS_FILE, SCOPES)
 #         creds = flow.run_local_server(port=0)
-#         # حفظ التوكن لمرات التشغيل التالية
 #         with open(TOKEN_FILE, 'w') as token:
 #             token.write(creds.to_json())
 #     service = build('gmail', 'v1', credentials=creds)
@@ -50,7 +46,6 @@
 #                     return text.decode('utf-8', errors='ignore')
 #                 except:
 #                     return text.decode('latin-1', errors='ignore')
-#         # لو ما لقينا أجزاء قابلة للقراءة رجع الصغير snippet لاحقاً
 #         return ""
 #     else:
 #         body = msg_payload.get('body', {}).get('data')
@@ -73,7 +68,6 @@
 #     service = gmail_authenticate()
 #     user_id = 'me'
 
-#     # جلب قائمة الرسائل غير المقروءة
 #     results = service.users().messages().list(userId=user_id, q='is:unread', maxResults=max_results).execute()
 #     messages = results.get('messages', [])
 
@@ -87,10 +81,8 @@
 #         subject = _parse_headers(headers, 'Subject') or ""
 #         sender = _parse_headers(headers, 'From') or ""
 #         date = _parse_headers(headers, 'Date') or ""
-#         # محاولة استخراج نص الرسالة
 #         body = _get_message_body(payload)
 #         if not body:
-#             # استخدم snippet كبديل
 #             body = msg.get('snippet', '')
 
 #         ticket = {
@@ -102,11 +94,11 @@
 #         }
 #         tickets.append(ticket)
 
-#         # علم الرسالة كمقروءة (أزل label UNREAD)
+#         
 #         try:
 #             service.users().messages().modify(userId=user_id, id=msg_id, body={"removeLabelIds": ["UNREAD"]}).execute()
 #         except Exception as e:
-#             print("[⚠️] خطأ عند تعديل تسمية الرسالة:", e)
+#             print("Error", e)
 
-#     print(f"[✅] جلب {len(tickets)} تذكرة من Gmail.")
+#     print(f" جلب {len(tickets)} تذكرة من Gmail.")
 #     return tickets
